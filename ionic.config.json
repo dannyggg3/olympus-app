@@ -1,0 +1,7 @@
+{
+  "name": "olympus",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
