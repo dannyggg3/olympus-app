@@ -14,7 +14,11 @@ const routes: Routes = [
   {
     path: 'login',
     loadChildren: () => import('./pages/login/login.module').then( m => m.LoginPageModule)
+  },  {
+    path: 'cc-gen',
+    loadChildren: () => import('./pages/cc-gen/cc-gen.module').then( m => m.CcGenPageModule)
   }
+
 ];
 
 @NgModule({

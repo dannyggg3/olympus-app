@@ -1,0 +1,56 @@
+
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { ToastController, LoadingController, AlertController } from '@ionic/angular';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class WsOlympusService {
+
+  loading:any;
+
+  constructor(public toastController: ToastController,private http: HttpClient,private loadingController:LoadingController,private alertController:AlertController) { }
+
+  ping(){
+    let headers = new HttpHeaders();
+    headers = headers.set('Accept', 'application/json; charset=utf-8');
+    return this.http.get('http://192.168.64.18:81/wscao/ajax/usuario.php?op=ping', {headers: headers});
+  }
+
+  login(usuario:string){
+    let headers = new HttpHeaders();
+    headers = headers.set('Content-Type', 'application/json; charset=utf-8');
+    headers = headers.set('Accept', 'application/json; charset=utf-8');
+    return this.http.post('http://192.168.64.18:81/wscao/ajax/usuario.php?op=login',JSON.stringify(
+      usuario ),{headers:headers});
+  }
+
+  generador(bin:any){
+    let headers = new HttpHeaders();
+    headers = headers.set('Content-Type', 'application/json; charset=utf-8');
+    headers = headers.set('Accept', 'application/json; charset=utf-8');
+    return this.http.post('http://52.15.34.184/olympus/generador.php',JSON.stringify(
+      {bin} ),{headers:headers});
+  }
+
+  
+
+  async presentToast(mensaje:string) {
+    const toast = await this.toastController.create({
+      message: mensaje,
+      duration: 2000
+    });
+    toast.present();
+  }
+
+  async presentLoading() {
+    this.loading = await this.loadingController.create({
+        message: 'Cargando...'
+    });
+  await this.loading.present();
+}
+
+
+}
