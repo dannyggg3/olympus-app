@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 
-import { Platform } from '@ionic/angular';
+import { NavController, Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
+import { Storage } from '@ionic/storage';
 
 @Component({
   selector: 'app-root',
@@ -15,27 +16,17 @@ export class AppComponent implements OnInit {
     {
       title: 'CC-GEN',
       url: '/cc-gen/',
-      icon: 'mail'
+      icon: 'card'
     },
     {
-      title: 'Favorites',
-      url: '#',
-      icon: 'heart'
+      title: 'CHEKER',
+      url: '/cheker/',
+      icon: 'code'
     },
     {
-      title: 'Archived',
-      url: '#',
-      icon: 'archive'
-    },
-    {
-      title: 'Trash',
-      url: '#',
-      icon: 'trash'
-    },
-    {
-      title: 'Spam',
-      url: '#',
-      icon: 'warning'
+      title: 'VIP',
+      url: '/vip/',
+      icon: 'star-half'
     }
   ];
   public labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];
@@ -43,7 +34,9 @@ export class AppComponent implements OnInit {
   constructor(
     private platform: Platform,
     private splashScreen: SplashScreen,
-    private statusBar: StatusBar
+    private statusBar: StatusBar,
+    private storage:Storage,
+    private router:NavController
   ) {
     this.initializeApp();
   }
@@ -61,5 +54,11 @@ export class AppComponent implements OnInit {
     if (path !== undefined) {
       this.selectedIndex = this.appPages.findIndex(page => page.title.toLowerCase() === path.toLowerCase());
     }
+  }
+
+  salir(){
+    this.storage.clear().then(()=>{
+      this.router.navigateRoot('/login');
+    })
   }
 }

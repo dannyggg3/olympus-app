@@ -17,6 +17,14 @@ const routes: Routes = [
   },  {
     path: 'cc-gen',
     loadChildren: () => import('./pages/cc-gen/cc-gen.module').then( m => m.CcGenPageModule)
+  },
+  {
+    path: 'cheker',
+    loadChildren: () => import('./pages/cheker/cheker.module').then( m => m.ChekerPageModule)
+  },
+  {
+    path: 'vip',
+    loadChildren: () => import('./pages/vip/vip.module').then( m => m.VipPageModule)
   }
 
 ];
