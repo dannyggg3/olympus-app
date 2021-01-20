@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuController, NavController } from '@ionic/angular';
+import { Storage } from '@ionic/storage';
+import { catchError, finalize } from 'rxjs/operators';
+import { WsOlympusService } from 'src/app/services/ws-olympus.service';
 
 @Component({
   selector: 'app-login',
@@ -7,8 +10,11 @@ import { MenuController, NavController } from '@ionic/angular';
   styleUrls: ['./login.page.scss'],
 })
 export class LoginPage implements OnInit {
+  Datos:any;
+  usuario:string="";
+  clave:string="";
 
-  constructor(private router:NavController,private menu:MenuController) { 
+  constructor(private router:NavController,private menu:MenuController,private webService:WsOlympusService,private storage:Storage) { 
 
     this.menu.enable(false,"menuPrincipal");
   }
@@ -17,7 +23,45 @@ export class LoginPage implements OnInit {
   }
 
   ingresar(){
-    this.router.navigateRoot('/cc-gen');
+
+    if(this.usuario=="" || this.clave==""){
+      this.webService.presentToast("Ingrese los datos");
+    }else{
+      this.webService.presentLoading().then(()=>{
+        this.webService.login(this.usuario,this.clave).pipe(
+            catchError(async (error)=>{
+              await this.webService.loading.dismiss();
+              this.webService.presentToast("No existe conexion "+error.error.text);
+              console.log(error);
+            }),
+            finalize(async () => {
+                await this.webService.loading.dismiss();
+            }))
+          .subscribe((data=>{
+            let datos:any=data
+            console.log(datos);
+            
+            if(datos.estado=="ok"){
+              this.Datos=
+                {
+                  'usuario': datos.usuario
+              }
+                this.storage.set('usuario',this.Datos).then(()=>{
+                  this.router.navigateRoot('/cc-gen');
+                });
+              this.webService.presentToast(datos.mensaje).then(()=>{
+  
+              });
+            }else{
+              this.webService.presentToast(datos.mensaje);
+            }
+          }));
+      })
+
+    }
+    
+
+    
   }
 
 }

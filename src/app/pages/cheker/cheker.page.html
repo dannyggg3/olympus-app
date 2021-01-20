@@ -4,10 +4,52 @@
       <ion-menu-button autoHide="false"></ion-menu-button>
     </ion-buttons>
     <ion-title>OLYMPUS</ion-title>
+    <ion-buttons slot="end">
+      <ion-label style="padding-right: 20px;" id="creditos"></ion-label>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 
 <ion-content>
+
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  
+
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-item>
+          <ion-label position="floating">GATE</ion-label>
+          <ion-select [(ngModel)]="gate">
+            <ion-select-option *ngFor="let item of gates" value="item.id">{{item.name}}</ion-select-option>
+       
+          </ion-select>
+        </ion-item>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-label><strong>CCS</strong></ion-label>
+        <textarea style="background-color: rgb(85, 83, 83);"  [(ngModel)]="ccs"  cols="40" rows="15"></textarea>
+        <ion-button class="btn" color="secondary" expand="block" (click)="enviar()">ENVIAR</ion-button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-label style="color: red;"><strong>DEADS</strong></ion-label>
+        <textarea style="background-color: rgb(85, 83, 83);"  [(ngModel)]="deads"  cols="40" rows="15"></textarea>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-label style="color: green;"> <strong>LIVES</strong> </ion-label>
+        <textarea style="background-color: rgb(85, 83, 83);"  [(ngModel)]="lives"  cols="40" rows="15"></textarea>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
 
 </ion-content>

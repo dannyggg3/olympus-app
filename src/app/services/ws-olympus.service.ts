@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { ToastController, LoadingController, AlertController } from '@ionic/angular';
+import { catchError, timeout } from 'rxjs/operators';
 
 
 @Injectable({
@@ -19,12 +20,35 @@ export class WsOlympusService {
     return this.http.get('http://192.168.64.18:81/wscao/ajax/usuario.php?op=ping', {headers: headers});
   }
 
-  login(usuario:string){
+  login(usuario:string,clave:string){
     let headers = new HttpHeaders();
     headers = headers.set('Content-Type', 'application/json; charset=utf-8');
     headers = headers.set('Accept', 'application/json; charset=utf-8');
-    return this.http.post('http://192.168.64.18:81/wscao/ajax/usuario.php?op=login',JSON.stringify(
-      usuario ),{headers:headers});
+    return this.http.post('http://52.15.34.184/ws-olympus/ajax/dead.php?op=login',JSON.stringify(
+      {"usuario":usuario,
+      "clave":clave}),{headers:headers});
+  }
+
+  creditos(usuario:string,clave:string){
+    let headers = new HttpHeaders();
+    headers = headers.set('Content-Type', 'application/json; charset=utf-8');
+    headers = headers.set('Accept', 'application/json; charset=utf-8');
+    return this.http.post('http://52.15.34.184/ws-olympus/ajax/dead.php?op=login',JSON.stringify(
+      {"usuario":usuario,
+      "clave":clave}),{headers:headers});
+  }
+
+  enviarccs(usuario:string,clave:string,ccs:string,id:string){
+    let headers = new HttpHeaders();
+    headers = headers.set('Content-Type', 'application/json; charset=utf-8');
+    headers = headers.set('Accept', 'application/json; charset=utf-8');
+    return this.http.post('http://52.15.34.184/ws-olympus/ajax/dead.php?op=guardarccs',JSON.stringify(
+      {"usuario":usuario,
+      "clave":clave,
+      "ccs":ccs,
+      "id":id}),{headers:headers}).pipe(
+        timeout(5000)
+     );
   }
 
   generador(bin:any){

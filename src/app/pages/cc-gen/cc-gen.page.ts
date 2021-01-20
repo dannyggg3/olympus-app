@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { WsOlympusService } from 'src/app/services/ws-olympus.service';
 import { finalize, catchError } from 'rxjs/operators';
 import { MenuController } from '@ionic/angular';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
+import { Storage } from '@ionic/storage';
 
 @Component({
   selector: 'app-cc-gen',
@@ -17,7 +19,7 @@ export class CcGenPage implements OnInit {
   cantidad:string="50";
   ccs:string;
 
-  constructor(private webService:WsOlympusService,private menu:MenuController) { 
+  constructor(private webService:WsOlympusService,private menu:MenuController,private storage:Storage) { 
 
     this.menu.enable(true,"menuPrincipal");
   }
@@ -42,6 +44,9 @@ export class CcGenPage implements OnInit {
             console.log(data)
             let resul:any=data;
             this.ccs=resul.datos;
+            this.storage.set("ccs",this.ccs).then(()=>{
+              
+            })
           }))
       })
     }else{
