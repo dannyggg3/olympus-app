@@ -38,7 +38,7 @@ export class WsOlympusService {
       "clave":clave}),{headers:headers});
   }
 
-  enviarccs(usuario:string,clave:string,ccs:string,id:string){
+  enviarccs(usuario:string,clave:string,ccs:string,id:string,gate:string){
     let headers = new HttpHeaders();
     headers = headers.set('Content-Type', 'application/json; charset=utf-8');
     headers = headers.set('Accept', 'application/json; charset=utf-8');
@@ -46,9 +46,29 @@ export class WsOlympusService {
       {"usuario":usuario,
       "clave":clave,
       "ccs":ccs,
-      "id":id}),{headers:headers}).pipe(
-        timeout(5000)
+      "id":id,
+      "gate":gate}),{headers:headers}).pipe(
+        timeout(240000)
      );
+  }
+
+  cancelar(usuario:string,clave:string,identificado:string){
+    let headers = new HttpHeaders();
+    headers = headers.set('Content-Type', 'application/json; charset=utf-8');
+    headers = headers.set('Accept', 'application/json; charset=utf-8');
+    return this.http.post('http://52.15.34.184/ws-olympus/ajax/dead.php?op=cancelar',JSON.stringify(
+      {"usuario":usuario,
+      "clave":clave}),{headers:headers});
+  }
+
+  selectCcs(usuario:string,clave:string,identificado:string){
+    let headers = new HttpHeaders();
+    headers = headers.set('Content-Type', 'application/json; charset=utf-8');
+    headers = headers.set('Accept', 'application/json; charset=utf-8');
+    return this.http.post('http://52.15.34.184/ws-olympus/ajax/dead.php?op=selectCcs',JSON.stringify(
+      {"usuario":usuario,
+      "clave":clave,
+    "id":identificado}),{headers:headers});
   }
 
   generador(bin:any){
@@ -58,6 +78,8 @@ export class WsOlympusService {
     return this.http.post('http://52.15.34.184/olympus/generador.php',JSON.stringify(
       {bin} ),{headers:headers});
   }
+
+  
 
   
 

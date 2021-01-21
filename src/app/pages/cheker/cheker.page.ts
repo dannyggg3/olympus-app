@@ -13,7 +13,7 @@ export class ChekerPage implements OnInit {
 
   usuario:any;
   gates:any;
-  gate:string="";
+  gate:any;
   ccs:string="";
   deads:string="";
   lives:string="";
@@ -44,9 +44,13 @@ export class ChekerPage implements OnInit {
                 }
                 this.storage.set('usuario',this.usuario).then(()=>{
                   this.storage.get("ccs").then((ccs)=>{
-                    this.ccs=ccs.trim();
+                    if(ccs != null){
+                      this.ccs=ccs.trim();
+                      
+                    }
                     this.gates=datos.gates;
                     document.getElementById("creditos").innerHTML=this.usuario.usuario.credits;
+                  
                   })
                   
                 });
@@ -60,11 +64,73 @@ export class ChekerPage implements OnInit {
   }
 
   enviar(){
+
+    if(this.gate >=1 && this.ccs !="" && this.identificador!=""){
      this.identificador=Math.floor(Math.random() * 598989571).toString();
      this.webService.presentToast("IDENTIFICADOR "+this.identificador);
-     
     this.webService.presentLoading().then(()=>{
-      this.webService.enviarccs(this.usuario.usuario.usuario,this.usuario.usuario.license,this.ccs,this.identificador).pipe(
+      this.webService.enviarccs(this.usuario.usuario.usuario,this.usuario.usuario.license,this.ccs,this.identificador,this.gate.toString()).pipe(
+          catchError(async (error)=>{
+            await this.webService.loading.dismiss();
+            this.webService.presentToast("No existe conexion ");
+            console.log(error);
+          }),
+          finalize(async () => {
+              await this.webService.loading.dismiss();
+          }))
+        .subscribe((data=>{
+          let datos:any=data
+          console.log(datos);
+          this.webService.presentToast("NO CERRAR LA PANTALLA PROCESANDO - DESLICE LA PANTALLA PARA IR ACTUALIZANDO")
+        }));
+    })
+
+    }else{
+      this.webService.presentToast("VERIFIQUE LOS DATOS");
+    }
+  }
+
+
+  doRefresh(event) {
+
+    if(this.identificador==""){
+      this.webService.presentToast("No posee un identificador cancele el proceso")
+    }else{
+      this.webService.presentLoading().then(()=>{
+        this.webService.selectCcs(this.usuario.usuario.usuario,this.usuario.usuario.license,this.identificador).pipe(
+            catchError(async (error)=>{
+              await this.webService.loading.dismiss();
+              this.webService.presentToast("No existe conexion "+error.error.text);
+              event.target.complete();
+              console.log(error);
+            }),
+            finalize(async () => {
+                await this.webService.loading.dismiss();
+                event.target.complete();
+            }))
+          .subscribe((data=>{
+            let datos:any=data
+            console.log(datos);
+            if(datos.estado=="ok"){
+              this.ccs=datos.test;
+              this.lives=datos.lives;
+              this.deads=datos.deads;
+              document.getElementById("creditos").innerHTML=datos.credits;
+            }else{
+              this.webService.presentToast(datos.mensaje);
+            }
+          }));
+      })
+    }
+    
+    
+
+  
+  }
+
+  cancelar(){
+    this.webService.presentLoading().then(()=>{
+      this.webService.cancelar(this.usuario.usuario.usuario,this.usuario.usuario.license,this.identificador).pipe(
           catchError(async (error)=>{
             await this.webService.loading.dismiss();
             this.webService.presentToast("No existe conexion "+error.error.text);
@@ -83,15 +149,6 @@ export class ChekerPage implements OnInit {
           }
         }));
     })
-  }
-
-
-  doRefresh(event) {
-    console.log('Begin async operation');
-    setTimeout(() => {
-      console.log('Async operation has ended');
-      event.target.complete();
-    }, 2000);
   }
 
 

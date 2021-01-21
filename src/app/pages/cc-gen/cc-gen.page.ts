@@ -44,9 +44,7 @@ export class CcGenPage implements OnInit {
             console.log(data)
             let resul:any=data;
             this.ccs=resul.datos;
-            this.storage.set("ccs",this.ccs).then(()=>{
-              
-            })
+            
           }))
       })
     }else{
@@ -54,5 +52,11 @@ export class CcGenPage implements OnInit {
     }
 
     
+  }
+
+  copiar(){
+    this.storage.set("ccs",this.ccs).then(()=>{
+              this.webService.presentToast("copiado al checker")
+    })
   }
 }
