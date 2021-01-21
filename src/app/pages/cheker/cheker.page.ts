@@ -30,14 +30,14 @@ export class ChekerPage implements OnInit {
             catchError(async (error)=>{
               await this.webService.loading.dismiss();
               this.webService.presentToast("No existe conexion "+error.error.text);
-              console.log(error);
+              //console.log(error);
             }),
             finalize(async () => {
                 await this.webService.loading.dismiss();
             }))
           .subscribe((data=>{
             let datos:any=data
-            console.log(datos);
+            //console.log(datos);
             if(datos.estado=="ok"){
               this.usuario=
                 {
@@ -74,7 +74,7 @@ export class ChekerPage implements OnInit {
           catchError(async (error)=>{
             await this.webService.loading.dismiss();
             this.webService.presentToast("No existe conexion ");
-            console.log(error);
+            //console.log(error);
           }),
           finalize(async () => {
               await this.webService.loading.dismiss();
@@ -85,6 +85,7 @@ export class ChekerPage implements OnInit {
           if (typeof datos === "undefined")
             {
               this.webService.presentToast("NO CERRAR LA PANTALLA PROCESANDO - DESLICE LA PANTALLA PARA IR ACTUALIZANDO")
+              this.isdisabled=true;
             }
             else
             {
@@ -113,7 +114,7 @@ export class ChekerPage implements OnInit {
               await this.webService.loading.dismiss();
               this.webService.presentToast("No existe conexion "+error.error.text);
               event.target.complete();
-              console.log(error);
+              //console.log(error);
             }),
             finalize(async () => {
                 await this.webService.loading.dismiss();
@@ -121,7 +122,7 @@ export class ChekerPage implements OnInit {
             }))
           .subscribe((data=>{
             let datos:any=data
-            console.log(datos);
+            //console.log(datos);
             if(datos.estado=="ok"){
               this.ccs=datos.test;
               this.lives=datos.lives;
@@ -129,6 +130,7 @@ export class ChekerPage implements OnInit {
               document.getElementById("creditos").innerHTML=datos.credits;
             }else{
               this.webService.presentToast(datos.mensaje);
+              event.target.complete();
             }
           }));
       })
@@ -145,17 +147,19 @@ export class ChekerPage implements OnInit {
           catchError(async (error)=>{
             await this.webService.loading.dismiss();
             this.webService.presentToast("No existe conexion "+error.error.text);
-            console.log(error);
+            //console.log(error);
           }),
           finalize(async () => {
               await this.webService.loading.dismiss();
           }))
         .subscribe((data=>{
           let datos:any=data
-          console.log(datos);
+          //console.log(datos);
           if(datos.estado=="ok"){
+
             this.storage.set("ccs","").then(()=>{
               this.webService.presentToast(datos.mensaje);
+              this.isdisabled=false;
             })
             
           }else{

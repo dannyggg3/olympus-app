@@ -23,7 +23,7 @@ export class MisccsPage implements OnInit {
               await this.webService.loading.dismiss();
               this.webService.presentToast("No existe conexion "+error.error.text);
            
-              console.log(error);
+              //console.log(error);
             }),
             finalize(async () => {
                 await this.webService.loading.dismiss();
@@ -31,7 +31,7 @@ export class MisccsPage implements OnInit {
             }))
           .subscribe((data=>{
             let datos:any=data
-            console.log(datos);
+            //console.log(datos);
             if(datos.estado=="ok"){
               this.lives=datos.lives;
               this.deads=datos.deads;

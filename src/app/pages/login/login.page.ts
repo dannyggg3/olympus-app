@@ -32,14 +32,14 @@ export class LoginPage implements OnInit {
             catchError(async (error)=>{
               await this.webService.loading.dismiss();
               this.webService.presentToast("No existe conexion "+error.error.text);
-              console.log(error);
+              //console.log(error);
             }),
             finalize(async () => {
                 await this.webService.loading.dismiss();
             }))
           .subscribe((data=>{
             let datos:any=data
-            console.log(datos);
+            //console.log(datos);
             
             if(datos.estado=="ok"){
               this.Datos=

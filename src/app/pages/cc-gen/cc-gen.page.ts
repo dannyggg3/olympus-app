@@ -41,7 +41,7 @@ export class CcGenPage implements OnInit {
               await this.webService.loading.dismiss();
           }))
           .subscribe((data=>{
-            console.log(data)
+            //console.log(data)
             let resul:any=data;
             this.ccs=resul.datos;
             
