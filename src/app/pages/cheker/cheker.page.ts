@@ -18,6 +18,7 @@ export class ChekerPage implements OnInit {
   deads:string="";
   lives:string="";
   identificador:string="";
+  isdisabled:Boolean=false;
 
   constructor(private storage:Storage,private webService:WsOlympusService) { }
 
@@ -65,7 +66,7 @@ export class ChekerPage implements OnInit {
 
   enviar(){
 
-    if(this.gate >=1 && this.ccs !="" && this.identificador!=""){
+    if(this.gate >=1 && this.ccs !="" ){
      this.identificador=Math.floor(Math.random() * 598989571).toString();
      this.webService.presentToast("IDENTIFICADOR "+this.identificador);
     this.webService.presentLoading().then(()=>{
@@ -80,8 +81,18 @@ export class ChekerPage implements OnInit {
           }))
         .subscribe((data=>{
           let datos:any=data
-          console.log(datos);
-          this.webService.presentToast("NO CERRAR LA PANTALLA PROCESANDO - DESLICE LA PANTALLA PARA IR ACTUALIZANDO")
+         
+          if (typeof datos === "undefined")
+            {
+              this.webService.presentToast("NO CERRAR LA PANTALLA PROCESANDO - DESLICE LA PANTALLA PARA IR ACTUALIZANDO")
+            }
+            else
+            {
+              this.webService.presentToast(datos.mensaje);
+            }
+
+        
+          
         }));
     })
 
@@ -143,7 +154,10 @@ export class ChekerPage implements OnInit {
           let datos:any=data
           console.log(datos);
           if(datos.estado=="ok"){
-            this.webService.presentToast(datos.mensaje);
+            this.storage.set("ccs","").then(()=>{
+              this.webService.presentToast(datos.mensaje);
+            })
+            
           }else{
             this.webService.presentToast(datos.mensaje);
           }

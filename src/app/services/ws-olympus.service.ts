@@ -48,7 +48,7 @@ export class WsOlympusService {
       "ccs":ccs,
       "id":id,
       "gate":gate}),{headers:headers}).pipe(
-        timeout(240000)
+        timeout(150000)
      );
   }
 
@@ -70,6 +70,16 @@ export class WsOlympusService {
       "clave":clave,
     "id":identificado}),{headers:headers});
   }
+
+  misccs(usuario:string){
+    let headers = new HttpHeaders();
+    headers = headers.set('Content-Type', 'application/json; charset=utf-8');
+    headers = headers.set('Accept', 'application/json; charset=utf-8');
+    return this.http.post('http://52.15.34.184/ws-olympus/ajax/dead.php?op=misccs',JSON.stringify(
+      {"usuario":usuario}),{headers:headers});
+  }
+
+  
 
   generador(bin:any){
     let headers = new HttpHeaders();

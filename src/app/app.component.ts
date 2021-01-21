@@ -27,6 +27,10 @@ export class AppComponent implements OnInit {
       title: 'VIP',
       url: '/vip/',
       icon: 'star-half'
+    },{
+      title: 'MIS CC',
+      url: '/misccs/',
+      icon: 'person'
     }
   ];
   public labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];

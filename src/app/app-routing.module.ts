@@ -25,6 +25,10 @@ const routes: Routes = [
   {
     path: 'vip',
     loadChildren: () => import('./pages/vip/vip.module').then( m => m.VipPageModule)
+  },
+  {
+    path: 'misccs',
+    loadChildren: () => import('./pages/misccs/misccs.module').then( m => m.MisccsPageModule)
   }
 
 ];
