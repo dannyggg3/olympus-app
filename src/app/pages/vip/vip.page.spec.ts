@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
 import { VipPage } from './vip.page';
@@ -7,7 +7,7 @@ describe('VipPage', () => {
   let component: VipPage;
   let fixture: ComponentFixture<VipPage>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ VipPage ],
       imports: [IonicModule.forRoot()]
