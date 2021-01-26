@@ -49,7 +49,10 @@ export class AppComponent implements OnInit {
     this.statusBar.backgroundColorByHexString('#d06777');
     this.platform.ready().then(() => {
       this.statusBar.styleDefault();
-      this.splashScreen.hide();
+      setTimeout(()=>{
+        this.splashScreen.hide();
+      },2000)
+      
     });
   }
 
