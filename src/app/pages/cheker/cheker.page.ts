@@ -19,6 +19,10 @@ export class ChekerPage implements OnInit {
   lives:string="";
   identificador:string="";
   isdisabled:Boolean=false;
+  isdisabled2:Boolean=true;
+  numcc:string="";
+  numdead:string="";
+  numlive:string="";
 
   constructor(private storage:Storage,private webService:WsOlympusService) { }
 
@@ -47,11 +51,18 @@ export class ChekerPage implements OnInit {
                   this.storage.get("ccs").then((ccs)=>{
                     if(ccs != null){
                       this.ccs=ccs.trim();
-                      
                     }
                     this.gates=datos.gates;
                     document.getElementById("creditos").innerHTML=this.usuario.usuario.credits;
-                  
+                    this.storage.get('identificador').then((id)=>{
+                      let datos:any=id;
+                      if( datos === null || datos !== ""){
+                        this.isdisabled=true;
+                        this.isdisabled2=false;
+                        this.identificador=id;
+                        this.webService.presentToast("Parece tener un identificador corriendo, por favor actualice para recuperar sus ccs o cancele todo para iniciar nuevamente");
+                      }
+                    })
                   })
                   
                 });
@@ -84,8 +95,11 @@ export class ChekerPage implements OnInit {
          
           if (typeof datos === "undefined")
             {
-              this.webService.presentToast("NO CERRAR LA PANTALLA PROCESANDO - DESLICE LA PANTALLA PARA IR ACTUALIZANDO")
-              this.isdisabled=true;
+              this.storage.set("identificador",this.identificador).then(()=>{
+                this.webService.presentToast("NO CERRAR LA PANTALLA PROCESANDO - DESLICE LA PANTALLA PARA IR ACTUALIZANDO")
+                this.isdisabled=true;
+                this.isdisabled2=false;
+              })
             }
             else
             {
@@ -102,6 +116,38 @@ export class ChekerPage implements OnInit {
     }
   }
 
+  actualizar(){
+    if(this.identificador==""){
+      this.webService.presentToast("No posee un identificador cancele el proceso")
+    }else{
+      this.webService.presentLoading().then(()=>{
+        this.webService.selectCcs(this.usuario.usuario.usuario,this.usuario.usuario.license,this.identificador).pipe(
+            catchError(async (error)=>{
+              await this.webService.loading.dismiss();
+              this.webService.presentToast("No existe conexion "+error.error.text);
+              //console.log(error);
+            }),
+            finalize(async () => {
+                await this.webService.loading.dismiss();
+            }))
+          .subscribe((data=>{
+            let datos:any=data
+            //console.log(datos);
+            if(datos.estado=="ok"){
+              this.ccs=datos.test;
+              this.lives=datos.lives;
+              this.deads=datos.deads;
+              this.numcc=datos.numcc;
+              this.numdead=datos.numdead;
+              this.numlive=datos.numlive;
+              document.getElementById("creditos").innerHTML=datos.credits;
+            }else{
+              this.webService.presentToast(datos.mensaje);
+            }
+          }));
+      })
+    }
+  }
 
   doRefresh(event) {
 
@@ -127,6 +173,9 @@ export class ChekerPage implements OnInit {
               this.ccs=datos.test;
               this.lives=datos.lives;
               this.deads=datos.deads;
+              this.numcc=datos.numcc;
+              this.numdead=datos.numdead;
+              this.numlive=datos.numlive;
               document.getElementById("creditos").innerHTML=datos.credits;
             }else{
               this.webService.presentToast(datos.mensaje);
@@ -158,8 +207,11 @@ export class ChekerPage implements OnInit {
           if(datos.estado=="ok"){
 
             this.storage.set("ccs","").then(()=>{
-              this.webService.presentToast(datos.mensaje);
+              this.storage.set("identificador","").then(()=>{
+                this.webService.presentToast(datos.mensaje);
               this.isdisabled=false;
+              this.isdisabled2=true;
+              })
             })
             
           }else{

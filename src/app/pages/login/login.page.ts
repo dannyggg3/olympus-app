@@ -47,7 +47,10 @@ export class LoginPage implements OnInit {
                   'usuario': datos.usuario
               }
                 this.storage.set('usuario',this.Datos).then(()=>{
-                  this.router.navigateRoot('/cc-gen');
+                  
+                    this.router.navigateRoot('/cc-gen');
+                  
+                  
                 });
               this.webService.presentToast(datos.mensaje).then(()=>{
   
