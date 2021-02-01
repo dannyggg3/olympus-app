@@ -20,13 +20,14 @@ export class WsOlympusService {
     return this.http.get('http://192.168.64.18:81/wscao/ajax/usuario.php?op=ping', {headers: headers});
   }
 
-  login(usuario:string,clave:string){
+  login(usuario:string,clave:string,token:string){
     let headers = new HttpHeaders();
     headers = headers.set('Content-Type', 'application/json; charset=utf-8');
     headers = headers.set('Accept', 'application/json; charset=utf-8');
     return this.http.post('http://52.15.34.184/ws-olympus/ajax/dead.php?op=login',JSON.stringify(
       {"usuario":usuario,
-      "clave":clave}),{headers:headers});
+      "clave":clave,
+      "token":token}),{headers:headers});
   }
 
   creditos(usuario:string,clave:string){

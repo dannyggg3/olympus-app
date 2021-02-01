@@ -56,11 +56,15 @@ export class ChekerPage implements OnInit {
                     document.getElementById("creditos").innerHTML=this.usuario.usuario.credits;
                     this.storage.get('identificador').then((id)=>{
                       let datos:any=id;
-                      if( datos === null || datos !== ""){
+                      console.log(datos);
+                      if( datos === null){
+                        
+                      }else{
                         this.isdisabled=true;
                         this.isdisabled2=false;
                         this.identificador=id;
                         this.webService.presentToast("Parece tener un identificador corriendo, por favor actualice para recuperar sus ccs o cancele todo para iniciar nuevamente");
+
                       }
                     })
                   })
@@ -207,13 +211,12 @@ export class ChekerPage implements OnInit {
           if(datos.estado=="ok"){
 
             this.storage.set("ccs","").then(()=>{
-              this.storage.set("identificador","").then(()=>{
+              this.storage.remove("identificador").then(()=>{
                 this.webService.presentToast(datos.mensaje);
-              this.isdisabled=false;
-              this.isdisabled2=true;
-              })
+                this.isdisabled=false;
+                this.isdisabled2=true;
+              }) 
             })
-            
           }else{
             this.webService.presentToast(datos.mensaje);
           }

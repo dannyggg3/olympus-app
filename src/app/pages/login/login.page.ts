@@ -27,39 +27,43 @@ export class LoginPage implements OnInit {
     if(this.usuario=="" || this.clave==""){
       this.webService.presentToast("Ingrese los datos");
     }else{
-      this.webService.presentLoading().then(()=>{
-        this.webService.login(this.usuario,this.clave).pipe(
-            catchError(async (error)=>{
-              await this.webService.loading.dismiss();
-              this.webService.presentToast("No existe conexion "+error.error.text);
-              //console.log(error);
-            }),
-            finalize(async () => {
+      this.storage.get('token').then((token)=>{
+        let tokenId:string=token;
+        this.webService.presentLoading().then(()=>{
+          this.webService.login(this.usuario,this.clave,tokenId).pipe(
+              catchError(async (error)=>{
                 await this.webService.loading.dismiss();
-            }))
-          .subscribe((data=>{
-            let datos:any=data
-            //console.log(datos);
-            
-            if(datos.estado=="ok"){
-              this.Datos=
-                {
-                  'usuario': datos.usuario
-              }
-                this.storage.set('usuario',this.Datos).then(()=>{
-                  
-                    this.router.navigateRoot('/cc-gen');
-                  
-                  
+                this.webService.presentToast("No existe conexion "+error.error.text);
+                //console.log(error);
+              }),
+              finalize(async () => {
+                  await this.webService.loading.dismiss();
+              }))
+            .subscribe((data=>{
+              let datos:any=data
+              //console.log(datos);
+              
+              if(datos.estado=="ok"){
+                this.Datos=
+                  {
+                    'usuario': datos.usuario
+                  }
+                  this.storage.set('usuario',this.Datos).then(()=>{
+                    
+                      this.router.navigateRoot('/cc-gen');
+                    
+                    
+                  });
+                this.webService.presentToast(datos.mensaje).then(()=>{
+    
                 });
-              this.webService.presentToast(datos.mensaje).then(()=>{
-  
-              });
-            }else{
-              this.webService.presentToast(datos.mensaje);
-            }
-          }));
+              }else{
+                this.webService.presentToast(datos.mensaje);
+              }
+            }));
+        })
       })
+      
 
     }
     

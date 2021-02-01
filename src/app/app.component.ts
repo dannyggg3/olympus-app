@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
-import { NavController, Platform } from '@ionic/angular';
+import { AlertController, NavController, Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { Storage } from '@ionic/storage';
+import { OneSignal } from '@ionic-native/onesignal/ngx';
 
 @Component({
   selector: 'app-root',
@@ -40,18 +41,28 @@ export class AppComponent implements OnInit {
     private splashScreen: SplashScreen,
     private statusBar: StatusBar,
     private storage:Storage,
-    private router:NavController
+    private router:NavController,
+    private oneSignal: OneSignal,
+    private alertCtrl:AlertController
+    
   ) {
     this.initializeApp();
   }
 
   initializeApp() {
-    this.statusBar.backgroundColorByHexString('#d06777');
+    this.statusBar.backgroundColorByHexString('#bb3345');
     this.platform.ready().then(() => {
-      this.statusBar.styleDefault();
+
+      this.statusBar.styleDefault(); 
       setTimeout(()=>{
         this.splashScreen.hide();
       },2000)
+
+      if(this.platform.is("cordova")){
+        
+        this.setupPush();
+      }
+      
       
     });
   }
@@ -68,4 +79,30 @@ export class AppComponent implements OnInit {
       this.router.navigateRoot('/login');
     })
   }
+
+  setupPush() {
+    // I recommend to put these into your environment.ts
+    this.oneSignal.startInit('9f0eb4af-4549-4be3-aecb-c13d4d60bcb5', '774053501833');
+ 
+    this.oneSignal.inFocusDisplaying(this.oneSignal.OSInFocusDisplayOption.None);
+ 
+    // Notifcation was received in general
+    this.oneSignal.handleNotificationReceived().subscribe(data => {
+
+    });
+ 
+    // Notification was really clicked/opened
+    this.oneSignal.handleNotificationOpened().subscribe(data => {
+      // Just a note that the data is a different place here!
+    });
+ 
+    this.oneSignal.endInit();
+
+    this.oneSignal.getIds().then((id) => {
+      console.log(id);
+      this.storage.set('token', id.userId);
+    });
+  }
+ 
+  
 }
