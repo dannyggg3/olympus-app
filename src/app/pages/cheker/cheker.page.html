@@ -18,8 +18,8 @@
       <ion-col>
         <ion-item>
           <ion-label position="floating">GATE</ion-label>
-          <ion-select [(ngModel)]="gate">
-            <ion-select-option *ngFor="let item of gates" [value]="item.id" >{{item.name}}</ion-select-option>
+          <ion-select color="secondary" [(ngModel)]="gate">
+            <ion-select-option color="secondary" *ngFor="let item of gates" [value]="item.id" >{{item.name}}</ion-select-option>
           </ion-select>
         </ion-item>
       </ion-col>
@@ -27,7 +27,7 @@
     <ion-row>
       <ion-col>
         <ion-label><strong>CCS </strong>{{ numcc }}</ion-label>
-        <textarea style="background-color: rgb(85, 83, 83);"  [(ngModel)]="ccs"  cols="40" rows="15"></textarea>
+        <textarea  style="background-color: rgb(85, 83, 83);"  [(ngModel)]="ccs"  cols="40" rows="15"></textarea>
         <ion-button  class="btn" color="secondary" expand="block" (click)="enviar()" [disabled]="isdisabled" >ENVIAR</ion-button>
         <ion-button  class="btn" color="secondary" expand="block" (click)="actualizar()" [disabled]="isdisabled2" >ACTUALIZAR</ion-button>
       </ion-col>

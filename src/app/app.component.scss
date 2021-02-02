@@ -122,9 +122,12 @@ ion-item.selected {
   margin-left: auto;
   margin-right: auto;
   width: 80%;
-  padding-bottom: 50px;
-  padding-left: 10px;;
-  padding-top: 10px;;
+  padding-bottom: 30px;
+  padding-right: 10px;;
+}
+
+ion-content {
+  --background: #000000; // Replace this with color of your choice
 }
 
 
