@@ -61,6 +61,8 @@ export class AppComponent implements OnInit {
       if(this.platform.is("cordova")){
         
         this.setupPush();
+      }else{
+       // this.storage.set('token', "ab6f8bcd-4c1d-473c-8b41-a6860d011f3a");
       }
     });
   }
