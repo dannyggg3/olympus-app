@@ -81,12 +81,13 @@ export class ChekerPage implements OnInit {
   }
 
   enviar(){
+    
 
     if(this.gate.id >=1 && this.ccs !="" ){
      this.identificador=Math.floor(Math.random() * 598989571).toString();
      this.webService.presentToast("IDENTIFICADOR "+this.identificador);
     this.webService.presentLoading().then(()=>{
-      this.webService.enviarccsN(this.usuario.usuario.usuario,this.usuario.usuario.license,this.ccs,this.identificador,this.gate.id.toString()).pipe(
+      this.webService.enviarccsN(this.gate.ip.toString(),this.usuario.usuario.usuario,this.usuario.usuario.license,this.ccs,this.identificador,this.gate.id.toString()).pipe(
           catchError(async (error)=>{
             await this.webService.loading.dismiss();
             this.webService.presentToast("No existe conexion ");
@@ -97,42 +98,18 @@ export class ChekerPage implements OnInit {
           }))
         .subscribe((data=>{
           let datos:any=data
-          if(datos.estado=="ok"){
-
-            //####
-
-            this.webService.presentLoading().then(()=>{
-              this.webService.runGate(this.gate.ip.toString(), this.usuario.usuario.usuario,this.usuario.usuario.license,this.ccs,this.identificador,this.gate.id.toString()).pipe(
-                  catchError(async (error)=>{
-                    await this.webService.loading.dismiss();
-                    this.webService.presentToast("No existe conexion ");
-                    //console.log(error);
-                  }),
-                  finalize(async () => {
-                      await this.webService.loading.dismiss();
-                  }))
-                .subscribe((data=>{
-                  let datos2:any=data
-                  if (typeof datos2 === "undefined")
-                    {
-                      this.storage.set("identificador",this.identificador).then(()=>{
-                        this.webService.presentToast("NO CERRAR LA PANTALLA PROCESANDO - DESLICE LA PANTALLA PARA IR ACTUALIZANDO")
-                        this.isdisabled=true;
-                        this.isdisabled2=false;
-                      })
-                    }
-                    else
-                    {
-                      this.webService.presentToast(datos2.mensaje);
-                    }
-                }));
-            })
-
-            //###
-
-          }else{
-            this.webService.presentToast("Error");
-          }
+          if (typeof datos === "undefined")
+            {
+              this.storage.set("identificador",this.identificador).then(()=>{
+                this.webService.presentToast("NO CERRAR LA PANTALLA PROCESANDO - DESLICE LA PANTALLA PARA IR ACTUALIZANDO")
+                this.isdisabled=true;
+                this.isdisabled2=false;
+              })
+            }
+            else
+            {
+              this.webService.presentToast(datos.mensaje);
+            }
 
         }));
     })

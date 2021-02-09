@@ -50,7 +50,7 @@ export class WsOlympusService {
      );
   }
 
-  enviarccsN(usuario:string,clave:string,ccs:string,id:string,gate:string){
+  enviarccsN(ip:string,usuario:string,clave:string,ccs:string,id:string,gate:string){
     let headers = new HttpHeaders();
     headers = headers.set('Content-Type', 'application/json; charset=utf-8');
     headers = headers.set('Accept', 'application/json; charset=utf-8');
@@ -59,7 +59,10 @@ export class WsOlympusService {
       "clave":clave,
       "ccs":ccs,
       "id":id,
-      "gate":gate}),{headers:headers});
+      "gate":gate,
+      "ip":ip}),{headers:headers}).pipe(
+        timeout(150000)
+     );
   }
 
   runGate(ip:string,usuario:string,clave:string,ccs:string,id:string,gate:string){
